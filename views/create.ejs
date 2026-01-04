@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Post</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="container">
+    <div class="form-container">
+      <h1>Create New Post</h1>
+      <form action="/create" method="POST">
+        <div class="form-group">
+          <label for="title">Title:</label>
+          <input type="text" id="title" name="title" required placeholder="Enter post title">
+        </div>
+        
+        <div class="form-group">
+          <label for="author">Author:</label>
+          <input type="text" id="author" name="author" placeholder="Your name (optional)">
+        </div>
+        
+        <div class="form-group">
+          <label for="content">Content:</label>
+          <textarea id="content" name="content" rows="10" required placeholder="Write your post content here..."></textarea>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Publish Post</button>
+          <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

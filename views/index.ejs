@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="container">
+    <div class="header-section">
+      <h1>My Blog</h1>
+      <a href="/create" class="btn btn-primary">Create New Post</a>
+    </div>
+
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">
+        <p>No posts yet. Create your first post to get started!</p>
+      </div>
+    <% } else { %>
+      <div class="posts-grid">
+        <% posts.forEach(post => { %>
+          <article class="post-card">
+            <div class="post-header">
+              <h2><%= post.title %></h2>
+              <div class="post-meta">
+                <span class="author">By <%= post.author %></span>
+                <span class="date"><%= post.date %></span>
+              </div>
+            </div>
+            <div class="post-content">
+              <p><%= post.content %></p>
+            </div>
+            <div class="post-actions">
+              <a href="/edit/<%= post.id %>" class="btn btn-secondary">Edit</a>
+              <form action="/delete/<%= post.id %>" method="POST" style="display: inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this post?')">Delete</button>
+              </form>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
